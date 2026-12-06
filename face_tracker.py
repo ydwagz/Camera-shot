@@ -6,7 +6,7 @@ from PIL import Image, ImageTk
 
 CAMERA_INDEX = 0
 FRAME_DELAY_MS = 15
-BOX_COLOR = (0, 255, 0)  # BGR -> green
+BOX_COLOR = (0, 255, 0)
 BOX_THICKNESS = 2
 
 
@@ -15,7 +15,6 @@ class FaceTrackerApp:
         self.root = root
         self.root.title("Face Tracker")
 
-        # CAP_DSHOW only exists on Windows; on Linux let OpenCV choose.
         if sys.platform == "win32":
             self.cap = cv2.VideoCapture(CAMERA_INDEX, cv2.CAP_DSHOW)
         else:
@@ -23,7 +22,6 @@ class FaceTrackerApp:
         if not self.cap.isOpened():
             raise RuntimeError("Could not open the camera")
 
-        # Load OpenCV's built-in face detector once.
         cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
         self.face_detector = cv2.CascadeClassifier(cascade_path)
         if self.face_detector.empty():
